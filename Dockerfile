@@ -1,13 +1,19 @@
-# Build from the repository root:  docker build -f services/notification-service/Dockerfile -t ssp-notification-service .
+# Needs the portal-common sources as a named build context, for example:
+#   docker build --build-context portal-common=../portal-common -t ssp-notification-service .
+# docker-compose.yml in self-service-portal does this for you.
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /src
-COPY . .
-RUN mvn -B -q -pl services/notification-service -am -DskipTests package
+COPY --from=portal-common pom.xml /common/pom.xml
+COPY --from=portal-common src /common/src
+RUN mvn -B -q -f /common/pom.xml -DskipTests install
+COPY pom.xml .
+COPY src ./src
+RUN mvn -B -q -DskipTests package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 RUN useradd --system --uid 1001 app
-COPY --from=build /src/services/notification-service/target/notification-service.jar app.jar
+COPY --from=build /src/target/notification-service.jar app.jar
 USER app
 EXPOSE 8085
 ENTRYPOINT ["java","-jar","app.jar"]

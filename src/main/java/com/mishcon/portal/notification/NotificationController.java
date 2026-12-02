@@ -25,7 +25,7 @@ public class NotificationController {
 
     public record View(long id, String subject, String body, Instant createdAt, boolean read) {}
 
-    /** Called by the other services. Not exposed through the gateway. */
+    /** Called by the other services through the BFF. Browsers cannot reach /internal paths. */
     @PostMapping("/internal/notifications")
     public View send(@Valid @RequestBody SendRequest r) {
         Notification n = repo.save(new Notification(r.recipient(), r.subject(), r.body()));

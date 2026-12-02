@@ -1,0 +1,29 @@
+# notification-service
+
+Stores notifications per person. Part of the self service portal. Runs on port 8085.
+
+The UI never calls this service directly: every call comes through the BFF
+(`self-service-portal`). Other services call `POST /internal/notifications` through the BFF.
+
+## Build and run
+
+Needs Java 21 and Maven, and the shared library installed first:
+
+```
+(cd ../portal-common && mvn install)
+mvn spring-boot:run
+```
+
+Docker image (needs `../portal-common` as a build context):
+
+```
+docker build --build-context portal-common=../portal-common -t ssp-notification-service .
+```
+
+To run the whole portal locally, use `docker compose up --build -d` in `../self-service-portal`.
+
+## Configuration
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| (none) | | The `docker` profile reads `DB_HOST`, `DB_USER`, `DB_PASSWORD` for PostgreSQL |

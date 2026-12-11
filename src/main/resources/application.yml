@@ -1,5 +1,5 @@
 server:
-  port: ${PORT:8085}
+  port: 8085
 spring:
   application:
     name: notification-service
@@ -14,9 +14,9 @@ spring:
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     listener:
-      auto-startup: ${KAFKA_LISTENER_ENABLED:true}
+      auto-startup: ${KAFKA_ENABLED:true}
     admin:
-      auto-create: ${KAFKA_ADMIN_AUTO_CREATE:true}
+      auto-create: ${KAFKA_ENABLED:true}
     producer:
       acks: all
       properties:
@@ -37,7 +37,7 @@ management:
       # /actuator/health/liveness and /actuator/health/readiness (used by the Compose healthcheck).
       probes:
         enabled: true
-      show-details: ${MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS:always}
+      show-details: always
   info:
     java:
       enabled: true
@@ -56,11 +56,8 @@ springdoc:
   # The BFF blocks /internal paths from outside, so they are not documented.
   paths-to-exclude: /internal/**, /api/v1/*/internal/**
 portal:
-  internal-token: ${INTERNAL_TOKEN:local-dev-internal-token}
   kafka:
     enabled: ${KAFKA_ENABLED:true}
-  service-access:
-    require-token: ${PORTAL_SERVICE_ACCESS_REQUIRE_TOKEN:false}
 ---
 spring:
   config:

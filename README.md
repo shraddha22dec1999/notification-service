@@ -3,7 +3,8 @@
 Stores notifications per person. Part of the self service portal. Runs on port 8085.
 
 The UI never calls this service directly: every call comes through the BFF
-(`self-service-portal`). Other services call `POST /internal/notifications` through the BFF.
+(`self-service-portal`). Notifications arrive as events on the Kafka topic `portal.notifications`; redelivered events are
+dropped by `eventId`. Needs Kafka: `KAFKA_BOOTSTRAP_SERVERS` (default `localhost:9092`).
 
 ## Build and run
 

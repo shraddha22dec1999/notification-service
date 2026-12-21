@@ -13,7 +13,8 @@ public class NotificationController {
         this.repo = repo;
     }
 
-    public record View(long id, String subject, String body, Instant createdAt, boolean read) {}
+    public record View(long id, String subject, String body, Instant createdAt, boolean read,
+                       String requestId, boolean approvalRequired) {}
 
     @GetMapping("/api/v1/notifications")
     public List<View> mine(@RequestHeader("X-User") String user) {
@@ -29,6 +30,6 @@ public class NotificationController {
     }
 
     private static View view(Notification n) {
-        return new View(n.id, n.subject, n.body, n.createdAt, n.read);
+        return new View(n.id, n.subject, n.body, n.createdAt, n.read, n.requestId, n.approvalRequired);
     }
 }

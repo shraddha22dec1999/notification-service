@@ -13,6 +13,8 @@ public class Notification {
     String subject;
     @Column(length = 2000)
     String body;
+    String requestId;
+    boolean approvalRequired;
     Instant createdAt = Instant.now();
     boolean read;
     /** The Kafka event this came from. Unique, so a redelivered event is not stored twice. */
@@ -21,10 +23,13 @@ public class Notification {
 
     protected Notification() {}
 
-    Notification(String eventId, String recipient, String subject, String body) {
+    Notification(String eventId, String recipient, String subject, String body,
+                  String requestId, boolean approvalRequired) {
         this.eventId = eventId;
         this.recipient = recipient;
         this.subject = subject;
         this.body = body;
+        this.requestId = requestId;
+        this.approvalRequired = approvalRequired;
     }
 }

@@ -6,6 +6,10 @@ The UI never calls this service directly: every call comes through the BFF
 (`self-service-portal`). Notifications arrive as events on the Kafka topic `portal.notifications`; redelivered events are
 dropped by `eventId`. Needs Kafka: `KAFKA_BOOTSTRAP_SERVERS` (default `localhost:9092`).
 
+Approval reminders carry their request ID. After an approver successfully decides or delegates, a
+resolution event marks only that recipient's reminders for that request as read; requester outcome
+notifications remain unread until the requester views or marks them read.
+
 ## Build and run
 
 Needs Java 21 and Maven, and the shared library installed first:

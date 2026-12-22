@@ -6,5 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface NotificationRepository extends JpaRepository<Notification, Long> {
     List<Notification> findByRecipientOrderByIdDesc(String recipient);
 
+    List<Notification> findByRecipientAndRequestIdAndApprovalRequiredTrueAndReadFalse(String recipient,
+                                                                                      String requestId);
+
     boolean existsByEventId(String eventId);
 }
